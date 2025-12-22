@@ -42,7 +42,7 @@ g++ main.cpp src/caches/cache.cpp src/caches/lru_cache.cpp src/caches/fifo_cache
 
 ## Example Output
 ```console
-Cache type: set associative cache
+Cache type: set-associative cache
 Ways: 2
 Set bits: 1
 Offset bits: 4
