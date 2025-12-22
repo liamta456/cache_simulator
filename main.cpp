@@ -3,11 +3,8 @@
 #include <cstddef>
 #include <fstream>
 #include "lru_cache.h"
-#include "fully_associative_cache.h"
 
 void runLRU(size_t ways, size_t setBits, size_t offsetBits, std::string traceFile);
-// TODO: remove runFullyAssociative
-void runFullyAssociative(std::string cacheType, size_t ways, size_t offsetBits, std::string traceFile);
 
 int main(int argc, char* argv[]) {
     // Cache simulator parameters
@@ -76,30 +73,6 @@ void runLRU(size_t ways, size_t setBits, size_t offsetBits, std::string traceFil
         }
         cache.accessData(std::stoull(line, nullptr, 16), programCounter);
         programCounter++;
-    }
-
-    std::cout << "Cache simulator successful\n";
-    std::cout << "Hits: " << cache.getHitCounter() << "\n";
-    std::cout << "Misses: " << cache.getMissCounter() << "\n";
-    std::cout << "Evictions: " << cache.getEvictionCounter() << "\n";
-}
-
-void runFullyAssociative(std::string cacheType, size_t ways, size_t offsetBits, std::string traceFile) {
-    FullyAssociativeCache cache(ways, offsetBits);
-
-    std::ifstream inputFile(traceFile);
-    if (!inputFile) {
-        std::cout << "Cache simulator failed: invalid trace file input\n";
-        return;
-    }
-
-    std::string line;
-    while (std::getline(inputFile, line)) {
-        if (line.find("0x") != 0) {
-            std::cout << "Cache simulator failed: non-hexadecimal trace file lines\n";
-            return;
-        }
-        cache.accessData(std::stoull(line, nullptr, 16));
     }
 
     std::cout << "Cache simulator successful\n";

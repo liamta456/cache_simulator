@@ -1,14 +1,6 @@
 #include "lru_cache.h"
 
-LRUCache::LRUCache(size_t ways, size_t setBits, size_t offsetBits) {
-    hitCounter = 0;
-    missCounter = 0;
-    evictionCounter = 0;
-
-    this->ways = ways;
-    this->setBits = setBits;
-    this->offsetBits = offsetBits;
-
+LRUCache::LRUCache(size_t ways, size_t setBits, size_t offsetBits) : Cache (ways, setBits, offsetBits) {
     sets.resize(1 << setBits);
 
     for (std::vector<CacheLine>& set : sets) {
@@ -57,8 +49,3 @@ void LRUCache::accessData(uint64_t addr, size_t programCounter) {
     currSet[lruIndex].recentUse = programCounter;
     evictionCounter++;
 }
-
-// Getter methods
-size_t LRUCache::getHitCounter() const { return hitCounter; }
-size_t LRUCache::getMissCounter() const { return missCounter; }
-size_t LRUCache::getEvictionCounter() const { return evictionCounter; }
