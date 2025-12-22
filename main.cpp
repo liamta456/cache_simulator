@@ -34,7 +34,7 @@ int main(int argc, char* argv[]) {
     std::cout << "Cache type: ";
     if (setBits == 0) std::cout << "fully associative cache\n";
     else if (ways == 1) std::cout << "direct-mapped cache\n";
-    else std::cout << "set associative cache\n";
+    else std::cout << "set-associative cache\n";
     std::cout << "Ways: " << ways << "\n";
     std::cout << "Set bits: " << setBits << "\n";
     std::cout << "Offset bits: " << offsetBits << "\n";

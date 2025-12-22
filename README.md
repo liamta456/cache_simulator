@@ -2,7 +2,7 @@
 Configurable CPU cache simulator for educational and experimental purposes.
 
 ## Features
-- Fully associative, set associative, and direct-mapped cache modes (configurable and identifiable via parameters)
+- Fully associative, set-associative, and direct-mapped cache modes (configurable and identifiable via parameters)
 - Write-allocate policy (all accesses bring data into cache on miss)
 - FIFO & LRU replacement policies
 - Hit, miss, and eviction tracking
