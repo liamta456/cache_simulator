@@ -23,6 +23,7 @@ void LRUCache::accessData(uint64_t addr, size_t programCounter) {
     // Increment hitCounter if there is a valid tag match in the current set
     for (CacheLine& line : currSet) {
         if (line.valid && line.tag == tag) {
+            line.recentUse = programCounter;
             hitCounter++;
             return;
         }
